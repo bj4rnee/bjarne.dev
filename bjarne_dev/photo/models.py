@@ -69,6 +69,9 @@ class Photograph(models.Model):
         max_length=10, choices=ORIENTATION_CHOICES, blank=True)
     # bumped on every (re)process so templates can cache-bust the derivatives
     version = models.PositiveIntegerField(default=0)
+    # derivative file sizes in bytes
+    thumb_size = models.PositiveBigIntegerField(null=True, blank=True)
+    large_size = models.PositiveBigIntegerField(null=True, blank=True)
 
     class Meta:
         ordering = ['collection', 'display_order', '-capture_date']

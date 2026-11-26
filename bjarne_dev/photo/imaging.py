@@ -122,8 +122,8 @@ def process_upload(fileobj, photo_id: str, speed=None) -> dict:
 
     'fileobj' is any file-like the caller owns (a Django UploadedFile in
     admin). 'speed' overrides PHOTO_AVIF_SPEED for this encode. Returns
-    width/height of the large image, its orientation, and a metadata dict
-    for blank-field pre-fill.
+    width/height of the large image, its orientation, both derivative file
+    sizes and a metadata dict for blank-field pre-fill.
     """
     fileobj.seek(0)
     with Image.open(fileobj) as img:
@@ -154,5 +154,7 @@ def process_upload(fileobj, photo_id: str, speed=None) -> dict:
         'width': width,
         'height': height,
         'orientation': _orientation(width, height),
+        'thumb_size': storage.derivative_size(photo_id, 'thumb'),
+        'large_size': storage.derivative_size(photo_id, 'large'),
         'metadata': metadata,
     }

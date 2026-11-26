@@ -39,6 +39,14 @@ def derivative_url(photo_id: str, kind: str) -> str:
     return f'{base}{derivative_name(photo_id, kind)}'
 
 
+def derivative_size(photo_id: str, kind: str):
+    """Size of a derivative in bytes or None if the file is missing."""
+    try:
+        return derivative_path(photo_id, kind).stat().st_size
+    except OSError:
+        return None
+
+
 def unlink_derivatives(photo_id: str) -> None:
     for kind in KINDS:
         try:

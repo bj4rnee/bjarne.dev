@@ -2,6 +2,7 @@ from django import forms
 from django.conf import settings
 from django.contrib import admin, messages
 from django.shortcuts import redirect, render
+from django.template.defaultfilters import filesizeformat
 from django.urls import path
 
 from . import imaging
@@ -17,6 +18,8 @@ def _apply_result(obj, result):
     obj.width = result['width']
     obj.height = result['height']
     obj.orientation = result['orientation']
+    obj.thumb_size = result['thumb_size']
+    obj.large_size = result['large_size']
     obj.version += 1
     for field in _META_FIELDS:
         value = result['metadata'].get(field)
@@ -65,11 +68,13 @@ class PhotographAdmin(admin.ModelAdmin):
     form = PhotographAdminForm
     change_list_template = 'admin/photo/photograph_change_list.html'
     list_display = ('__str__', 'collection', 'orientation',
-                    'capture_date', 'published', 'display_order')
+                    'capture_date', 'published', 'display_order',
+                    'thumb_filesize', 'large_filesize')
     list_filter = ('collection', 'published', 'orientation')
     search_fields = ('title', 'camera', 'lens', 'location')
     readonly_fields = ('photo_id', 'width', 'height', 'orientation',
-                       'version', 'upload_date')
+                       'version', 'upload_date', 'thumb_filesize',
+                       'large_filesize')
     fieldsets = (
         (None, {'fields': ('image', 'avif_speed', 'collection', 'title',
                            'description', 'published', 'display_order')}),
@@ -78,8 +83,20 @@ class PhotographAdmin(admin.ModelAdmin):
             'shutter_speed', 'iso', 'location')}),
         ('Generated', {'fields': (
             'photo_id', 'width', 'height', 'orientation', 'version',
-            'upload_date')}),
+            'upload_date', 'thumb_filesize', 'large_filesize')}),
     )
+
+    @admin.display(description='thumb size', ordering='thumb_size')
+    def thumb_filesize(self, obj):
+        if obj.thumb_size is None:
+            return None
+        return filesizeformat(obj.thumb_size)
+
+    @admin.display(description='large size', ordering='large_size')
+    def large_filesize(self, obj):
+        if obj.large_size is None:
+            return None
+        return filesizeformat(obj.large_size)
 
     def save_model(self, request, obj, form, change):
         upload = form.cleaned_data.get('image')
