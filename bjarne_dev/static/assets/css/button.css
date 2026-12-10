@@ -1,0 +1,109 @@
+/* 3d buttons :P */
+.btn {
+    --btn: var(--success);
+    --btn-lip: color-mix(in oklab, var(--btn), #000 42%);
+    --btn-rim: color-mix(in oklab, var(--btn), #fff 42%);
+    --btn-depth: .32em;
+    position: relative;
+    display: inline-block;
+    margin: 8px 0;
+    padding: .55em 1.4em;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(color-mix(in oklab, var(--btn), #fff 18%), var(--btn) 62%);
+    box-shadow: inset 0 0 0 2px var(--btn-rim), 0 var(--btn-depth) 0 var(--btn-lip), 0 calc(var(--btn-depth) + .25em) .6em #0009;
+    color: var(--dark);
+    font-family: var(--main-font);
+    font-weight: 600;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 70ms ease-out, box-shadow 70ms ease-out, filter 120ms;
+}
+
+@media (hover: hover) {
+    .btn:hover:not(:disabled) {
+        filter: brightness(1.07);
+    }
+}
+
+/* pressed, checked and disabled on the ledge */
+.btn:active:not(:disabled),
+.btn:checked,
+.btn:disabled {
+    transform: translateY(calc(var(--btn-depth) - 1px));
+    box-shadow: inset 0 0 0 2px var(--btn-rim), 0 1px 0 var(--btn-lip), 0 2px 4px #0009;
+}
+
+.btn:disabled {
+    filter: saturate(.2) brightness(.78);
+    cursor: default;
+}
+
+.btn:focus-visible {
+    outline: 2px solid var(--light);
+    outline-offset: 3px;
+}
+
+.btn_icon {
+    margin-top: 0;
+    padding: .55em .8em;
+}
+
+.btn_danger {
+    --btn: var(--danger);
+}
+
+.btn_check {
+    appearance: none;
+    width: 2.4em;
+    height: 2.4em;
+    padding: 0;
+    vertical-align: middle;
+}
+
+.btn_check:not(:checked) {
+    background: color-mix(in oklab, var(--btn), var(--dark) 86%);
+}
+
+.btn_check::before {
+    content: "";
+    position: absolute;
+    inset: 28%;
+    background: var(--dark);
+    clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+    transform: scale(0);
+    transition: transform 120ms ease-out;
+}
+
+.btn_check:checked::before {
+    transform: scale(1);
+}
+
+/* toon look, unused
+.btn {
+    --btn-depth: .42em;
+    background: var(--btn);
+    box-shadow: inset 0 -.22em 0 color-mix(in oklab, var(--btn), #000 14%), 0 var(--btn-depth) 0 var(--btn-lip);
+    font-weight: 700;
+}
+
+.btn::after {
+    content: "";
+    position: absolute;
+    top: .3em;
+    left: .6em;
+    width: min(30%, 2.6em);
+    height: .3em;
+    border-radius: 99px;
+    background: #ffffff8c;
+    pointer-events: none;
+}
+
+.btn:active:not(:disabled),
+.btn:checked,
+.btn:disabled {
+    box-shadow: inset 0 -.12em 0 color-mix(in oklab, var(--btn), #000 14%), 0 1px 0 var(--btn-lip);
+}
+*/

@@ -13,6 +13,7 @@
     <title>Confirm Redirect - urlshort</title>
     <link href="/static/assets/fontawesome/css/all.min.css" rel="stylesheet">
     <link href="/static/assets/css/index.css" rel="stylesheet" />
+    <link href="/static/assets/css/button.css" rel="stylesheet" />
     <link href="/static/assets/css/bcrash.css" rel="stylesheet" />
 </head>
 
@@ -30,9 +31,7 @@
         </p>
 
         <div style="margin-top: 2rem;">
-            <a href="{{ original_url }}" style="background-color: var(--success); color: var(--dark);
-                      padding: 8px 18px; border-radius: 10px;
-                      text-decoration: none; display: inline-block;">
+            <a class="btn" href="{{ original_url }}">
                 <i class="fas fa-check"></i> Yes, Proceed
             </a>
 

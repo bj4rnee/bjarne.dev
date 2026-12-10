@@ -20,8 +20,9 @@
     <link href="/static/assets/fontawesome/css/all.min.css" rel="stylesheet">
 
     <!-- CSS Files -->
-    <link href="/static/assets/css/bcrash.css" rel="stylesheet" />
     <link href="/static/assets/css/index.css" rel="stylesheet" />
+    <link href="/static/assets/css/button.css" rel="stylesheet" />
+    <link href="/static/assets/css/bcrash.css" rel="stylesheet" />
 
     <!--  d3.js  -->
     <script src="/static/assets/js/d3_7_9_0.min.js"></script>
@@ -43,21 +44,20 @@
                 <tr>
                     <td><input id="input_bet" type="number" placeholder="0.00" lang="en" step="10.00" min="0"></input>
                     </td>
-                    <td><button id="half_bet" onclick="half_bet()">1/2</button></td>
-                    <td><button id="double_bet" onclick="double_bet()">x2</button></td>
-                    <td><button id="max_bet" onclick="max_bet()">max</button></td>
+                    <td><button class="btn" id="half_bet" onclick="half_bet()">1/2</button></td>
+                    <td><button class="btn" id="double_bet" onclick="double_bet()">x2</button></td>
+                    <td><button class="btn" id="max_bet" onclick="max_bet()">max</button></td>
                 </tr>
                 <tr>
-                    <td><button class="button_bet" id="bet" type="button" onclick="button_press()">place bet</button>
+                    <td><button class="btn button_bet" id="bet" type="button" onclick="button_press()">place bet</button>
                     </td>
                 </tr>
                 <tr>
                     <td><input id="auto_co" type="number" placeholder="auto cashout" lang="en" step="0.5"
                             min="0"></input></td>
-                    <td><label class="checkBox"><input id="toggle_auto" type="checkbox" onchange="toggle_auto(this)">
-                            <div class="transition"></div>
-                        </label></td>
-                    <td><button class="placeholder">.</button></td>
+                    <td><input class="btn btn_check" id="toggle_auto" type="checkbox" title="auto cashout"
+                            onchange="toggle_auto(this)"></td>
+                    <td><button class="btn placeholder">.</button></td>
                 </tr>
             </table>
         </div>

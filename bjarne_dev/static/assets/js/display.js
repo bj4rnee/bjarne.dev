@@ -701,7 +701,7 @@
 
     var list = document.getElementById('display_tests');
     TESTS.forEach(function (t, i) {
-        var row = el('div', 'ip_row'), k = el('span', 'ip_k'), b = el('button'), v = el('span', 'ip_v');
+        var row = el('div', 'ip_row'), k = el('span', 'ip_k'), b = el('button', 'btn'), v = el('span', 'ip_v');
         b.type = 'button';
         b.textContent = '[' + (i + 1) + '] ' + t.name;
         b.addEventListener('click', function () { open(i); });

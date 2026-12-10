@@ -21,7 +21,7 @@
 
     <!-- CSS Files -->
     <link href="/static/assets/css/index.css" rel="stylesheet" />
-    <link href="/static/assets/css/bcrash.css" rel="stylesheet" />
+    <link href="/static/assets/css/button.css" rel="stylesheet" />
     <link href="/static/assets/css/ip.css" rel="stylesheet" />
 </head>
 
@@ -32,13 +32,13 @@
                 <div class="ip_label">your address</div>
                 <div id="ip_addr_row">
                     <span id="ip_addr">{{ client_ip }}</span>
-                    <button class="button_copy" type="button" id="ip_copy_addr" title="Copy address">
+                    <button class="btn" type="button" id="ip_copy_addr" title="Copy address">
                         <i id="ip_copy_addr_icon" class="fa-solid fa-copy"></i>
                     </button>
                 </div>
             </div>
             <div id="ip_actions">
-                <button type="button" id="ip_copy_json" title="Copy everything as JSON">
+                <button class="btn" type="button" id="ip_copy_json" title="Copy everything as JSON">
                     <i id="ip_copy_json_icon" class="fa-solid fa-copy"></i> json
                 </button>
             </div>
@@ -68,7 +68,7 @@
         <section class="ip_sec">
             <h2>geo lookup</h2>
             <p class="ip_note">Runs in browser against api.ipquery.io</p>
-            <button type="button" id="ip_geo_btn">lookup</button>
+            <button class="btn" type="button" id="ip_geo_btn">lookup</button>
             <pre id="ip_geo" hidden></pre>
         </section>
 

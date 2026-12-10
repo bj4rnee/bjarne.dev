@@ -21,7 +21,7 @@ html.ip body {
 }
 
 /* full width buttons */
-#display_tests button {
+#display_tests .btn {
     width: 100%;
 }
 
@@ -81,10 +81,23 @@ html.ip body {
     pointer-events: none;
 }
 
+/* fullscreen close btn stays flat */
 #display_close {
     margin: 0;
     padding: 0 8px;
+    border: 2px solid var(--success);
+    border-radius: 10px;
+    background: var(--success);
+    color: var(--dark);
     font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+#display_close:hover {
+    background: transparent;
+    color: var(--success);
 }
 
 .display_caption {

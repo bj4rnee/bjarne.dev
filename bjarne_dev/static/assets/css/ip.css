@@ -33,11 +33,11 @@ html.ip .bottom {
     line-height: 1.5;
 }
 
-#ip_wrapper button {
+#ip_wrapper .btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 0;
+    margin: 0 0 var(--btn-depth);
     padding: 5px 12px;
     font-family: inherit;
     font-size: 0.85rem;

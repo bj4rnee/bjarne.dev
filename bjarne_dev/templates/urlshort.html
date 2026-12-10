@@ -21,6 +21,7 @@
 
     <!-- CSS Files -->
     <link href="/static/assets/css/index.css" rel="stylesheet" />
+    <link href="/static/assets/css/button.css" rel="stylesheet" />
     <link href="/static/assets/css/bcrash.css" rel="stylesheet" />
 </head>
 
@@ -36,14 +37,14 @@
                 <input type="text" id="urlInput" name="url" placeholder="Enter URL" maxlength="2048">
                 {% endif %}
             </div>
-            <button type="submit">Shorten</button>
+            <button class="btn" type="submit">Shorten</button>
         </form>
         {% if not error %}
         <div>
             <label for="short_hash" class="ushort_label">New URL:</label>
             <div class="short_hash_wrapper">
                 <input type="text" id="short_hash" readonly="readonly" value="{{ new_url }}" data-hash="{{ hash }}">
-                <button class="button_copy" type="button" id="copy_btn" title="Copy to clipboard">
+                <button class="btn btn_icon" type="button" id="copy_btn" title="Copy to clipboard">
                     <i id="copy_icon" class="fa-solid fa-copy"></i>
                 </button>
             </div>
